@@ -272,16 +272,6 @@ npm run dev
 npm run build
 ```
 
----
-
-## 📣 Share & Support
-
-If you find this useful:
-
-- ⭐ **Star this repo** - Helps others discover it
-- 🐦 **Share on Twitter** - [@yourusername](https://twitter.com/yourusername)
-- 💬 **Join Discord** - [Link](https://discord.gg/yourserver)
-- ☕ **Buy me a coffee** - [Link](https://buymeacoffee.com/yourusername)
 
 ---
 
@@ -299,7 +289,6 @@ Inspired by:
 - Sentry Replay
 - LogRocket
 
-Built with ❤️ for developers everywhere.
 
 ---
 
