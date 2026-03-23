@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo App</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    /* Dark theme (default) */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      --bg-app: #0a0a0f;
+      --bg-card: #1a1a25;
+      --bg-hover: #252535;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0b0;
+      --border: #252535;
+      --accent: #6366f1;
+      --error: #ef4444;
+      
+      background: var(--bg-app);
+      color: var(--text-primary);
+      padding: 2rem;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    
+    /* Light theme */
+    body.light-theme {
+      --bg-app: #f0f2f5;
+      --bg-card: #ffffff;
+      --bg-hover: #eef0f4;
+      --text-primary: #1a1a25;
+      --text-secondary: #5a5a6a;
+      --border: #e0e4e8;
+      --accent: #4f46e5;
+      --error: #ef4444;
+    }
+    
+    .container { max-width: 500px; margin: 0 auto; }
+    h1 { 
+      font-size: 1.5rem; 
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.3s, border-color 0.3s;
+    }
+    .section:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+    }
+    .section h2 { 
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn {
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-hover));
+      color: var(--text-primary);
+      cursor: pointer;
+      margin: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .btn:hover { 
+      background: var(--bg-hover);
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn.danger { 
+      background: linear-gradient(135deg, var(--error), #dc2626);
+      border-color: var(--error);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      color: white;
+    }
+    .btn.danger:hover { 
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+    .count { 
+      font-size: 2.5rem; 
+      font-weight: 700; 
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    pre {
+      background: var(--bg-app);
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      overflow: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Demo App</h1>
+    <p>Interact to generate timeline events</p>
+
+    <div class="section">
+      <h2>Counter</h2>
+      <div class="count" id="count">0</div>
+      <div class="buttons">
+        <button class="btn" onclick="increment()">+ Increment</button>
+        <button class="btn" onclick="decrement()">- Decrement</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>API Requests</h2>
+      <div class="buttons">
+        <button class="btn" onclick="fetchUser()">🌐 Fetch User</button>
+        <button class="btn" onclick="fetchPosts()">📄 Fetch Posts</button>
+      </div>
+      <pre id="userOutput"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Async</h2>
+      <div class="buttons">
+        <button class="btn" onclick="testAsync()">⏱ Test setTimeout + Promise</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Errors</h2>
+      <div class="buttons">
+        <button class="btn danger" onclick="simulateError()">❌ Simulate Error</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+
+    // Theme sync from parent window
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'theme') {
+        document.body.classList.toggle('light-theme', !event.data.dark);
+        document.body.classList.toggle('dark-theme', event.data.dark);
+      }
+    });
+
+    function increment() {
+      count++;
+      document.getElementById('count').textContent = count;
+    }
+
+    function decrement() {
+      count--;
+      document.getElementById('count').textContent = count;
+    }
+
+    async function fetchUser() {
+      const res = await fetch('https://jsonplaceholder.typicode.com/users/1');
+      const data = await res.json();
+      document.getElementById('userOutput').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function fetchPosts() {
+      const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+      await res.json();
+      console.log('Posts fetched');
+    }
+
+    function testAsync() {
+      setTimeout(() => console.log('Timeout executed'), 1000);
+      new Promise(r => setTimeout(r, 500)).then(() => console.log('Promise resolved'));
+    }
+
+    function simulateError() {
+      throw new Error('Simulated error for testing!');
+    }
+  </script>
+</body>
+</html>

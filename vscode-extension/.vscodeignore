@@ -1,0 +1,54 @@
+# VSCode Extension Ignore File
+
+# Development files
+.vscode/**
+src/**
+**/*.ts
+**/*.tsx
+**/*.map
+
+# Dependencies
+node_modules/**
+
+# Config files
+tsconfig.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Documentation
+*.md
+!README.md
+
+# Git
+.gitignore
+.git/
+
+# Build
+dist/**/*.map
+out/
+
+# Test
+test/
+tests/
+__tests__/
+*.test.ts
+*.spec.ts
+
+# Misc
+.eslintrc*
+.prettierrc*
+.editorconfig
+.eslintcache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+temp/
+.cache/

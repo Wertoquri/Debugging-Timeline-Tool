@@ -1,0 +1,146 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.lcov
+.nyc_output
+
+# Production builds
+dist/
+dist-ssr/
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Vite
+*.local
+
+# VSCode Extension
+vscode-extension/dist/
+vscode-extension/.vscode-test/
+vscode-extension/out/
+
+# Build outputs
+build/
+out/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Package manager locks (keep one)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Documentation builds
+docs/_build/
+docs/.docusaurus/
+
+# Storybook
+storybook-static/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Jest
+jest-results/
+
+# ESLint
+.eslintcache
+
+# Prettier
+.prettier-cache
+
+# Stylelint
+.stylelintcache
+
+# Uploads
+uploads/
+media/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+*.iml
+*.ipr
+*.iws
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Certificates
+*.pem
+*.key
+*.crt
+
+# Secrets
+secrets/
+credentials/
+*.secret
+
+# Test fixtures
+test/fixtures/*.json
+!test/fixtures/.gitkeep
+
+# Demo recordings
+recordings/
+*.timeline.json
+
+# Screenshots (keep demo)
+!docs/demo.gif
+*.png
+*.jpg
+*.jpeg
+
+# Performance profiles
+*.cpuprofile
+*.heapprofile
+
+# Misc
+*.tgz
+.npm
+.eslintcache

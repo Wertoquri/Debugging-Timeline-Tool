@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@source './src/**/*.{js,ts,jsx,tsx}';
+
+/* Custom theme configuration */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light theme */
+  --background: #ffffff;
+  --foreground: #0a0a0f;
+  --card: #f8f9fb;
+  --card-foreground: #0a0a0f;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0f;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f2f5;
+  --secondary-foreground: #1a1a25;
+  --muted: #eef0f4;
+  --muted-foreground: #5a5a6a;
+  --accent: #e5e8ed;
+  --accent-foreground: #1a1a25;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: rgba(99, 102, 241, 0.3);
+  --radius: 0.75rem;
+
+  /* Event colors */
+  --event-error: #ef4444;
+  --event-api: #3b82f6;
+  --event-state: #10b981;
+  --event-async: #8b5cf6;
+  --event-function: #f59e0b;
+}
+
+.dark {
+  /* Dark theme - Higher contrast */
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #818cf8;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(129, 140, 248, 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-event-error: var(--event-error);
+  --color-event-api: var(--event-api);
+  --color-event-state: var(--event-state);
+  --color-event-async: var(--event-async);
+  --color-event-function: var(--event-function);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+/* Additional dark mode fixes */
+.dark pre {
+  color: #fafafa;
+  background: #27272a;
+}
+
+.dark input::placeholder {
+  color: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+/* Fix for select dropdown in dark mode */
+.dark select {
+  color-scheme: dark;
+}
+
+.dark select option {
+  background-color: #18181b;
+  color: #fafafa;
+}
+
+select {
+  color-scheme: light dark;
+}
+
+select option {
+  background-color: var(--background);
+  color: var(--foreground);
+}

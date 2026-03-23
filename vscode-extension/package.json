@@ -1,0 +1,202 @@
+{
+  "name": "debug-timeline-tool",
+  "displayName": "Debugging Timeline Tool",
+  "description": "Debug your app like a video 🎬 - Visual timeline debugging for modern web apps",
+  "version": "2.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Developer Tools",
+    "Other"
+  ],
+  "keywords": [
+    "debugging",
+    "timeline",
+    "replay",
+    "devtools",
+    "javascript",
+    "typescript",
+    "react"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0a0a0f",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "debugTimeline.start",
+        "title": "Debug Timeline: Start Recording",
+        "category": "Debug Timeline",
+        "icon": "$(record)"
+      },
+      {
+        "command": "debugTimeline.stop",
+        "title": "Debug Timeline: Stop Recording",
+        "category": "Debug Timeline",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "debugTimeline.open",
+        "title": "Debug Timeline: Open Timeline View",
+        "category": "Debug Timeline",
+        "icon": "$(timeline)"
+      },
+      {
+        "command": "debugTimeline.export",
+        "title": "Debug Timeline: Export Session",
+        "category": "Debug Timeline",
+        "icon": "$(download)"
+      },
+      {
+        "command": "debugTimeline.clear",
+        "title": "Debug Timeline: Clear Events",
+        "category": "Debug Timeline",
+        "icon": "$(trash)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "debug-timeline",
+          "title": "Debug Timeline",
+          "icon": "images/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "debug-timeline": [
+        {
+          "type": "webview",
+          "id": "debugTimeline.view",
+          "name": "Timeline",
+          "contextualTitle": "Debug Timeline",
+          "icon": "images/activity-icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Debug Timeline Tool",
+      "properties": {
+        "debugTimeline.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start recording when VS Code starts"
+        },
+        "debugTimeline.maxEvents": {
+          "type": "number",
+          "default": 10000,
+          "description": "Maximum number of events to store"
+        },
+        "debugTimeline.theme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "dark",
+            "light"
+          ],
+          "default": "auto",
+          "description": "Theme for the timeline view"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "debugTimeline.start",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "debugTimeline.stop",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "debugTimeline.open",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "debugTimeline.submenu",
+          "group": "navigation"
+        }
+      ],
+      "debugTimeline.submenu": [
+        {
+          "command": "debugTimeline.start",
+          "group": "1_recording"
+        },
+        {
+          "command": "debugTimeline.stop",
+          "group": "1_recording"
+        },
+        {
+          "command": "debugTimeline.open",
+          "group": "2_view"
+        },
+        {
+          "command": "debugTimeline.export",
+          "group": "2_view"
+        },
+        {
+          "command": "debugTimeline.clear",
+          "group": "2_view"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "debugTimeline.submenu",
+        "label": "Debug Timeline"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
+    "esbuild-base": "esbuild ./src/vscode/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "esbuild": "npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "debug-timeline-tool": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.85.0",
+    "@types/node": "20.11.0",
+    "@typescript-eslint/eslint-plugin": "6.19.0",
+    "@typescript-eslint/parser": "6.19.0",
+    "esbuild": "0.20.0",
+    "typescript": "5.3.3"
+  },
+  "badges": [
+    {
+      "url": "https://img.shields.io/badge/version-2.0.0-blue",
+      "href": "https://github.com/yourusername/debug-timeline-tool",
+      "description": "Version 2.0.0"
+    },
+    {
+      "url": "https://img.shields.io/badge/license-MIT-green",
+      "href": "https://github.com/yourusername/debug-timeline-tool",
+      "description": "License MIT"
+    }
+  ]
+}
