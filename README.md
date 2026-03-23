@@ -2,9 +2,9 @@
 
 > **Debug your app like a video 🎬**
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue)](https://github.com/yourusername/debug-timeline-tool)
-[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/yourusername/debug-timeline-tool/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/yourusername/debug-timeline-tool?style=social)](https://github.com/yourusername/debug-timeline-tool)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue)](https://github.com/Wertoquri/Debugging-Timeline-Tool)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/Wertoquri/Debugging-Timeline-Tool/LICENSE)
+[![Stars](https://img.shields.io/github/stars/yourusername/debug-timeline-tool?style=social)](https://github.com/Wertoquri/Debugging-Timeline-Tool)
 
 **Visual timeline debugging for modern web apps.** Automatically record all runtime events and replay them to find bugs instantly.
 
